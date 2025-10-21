@@ -15,9 +15,12 @@
         body {
             background: url('{{ asset("images/background-uin-malang.jpg") }}') no-repeat center center/cover;
             display: flex;
+            flex-direction: column;
             justify-content: center;
             align-items: center;
-            height: 100vh;
+            min-height: 100vh;
+            position: relative;
+            padding-bottom: 60px; /* beri ruang agar footer tidak menutupi konten */
         }
         .container {
             display: flex;
@@ -26,11 +29,13 @@
             border-radius: 15px;
             overflow: hidden;
             box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+            background: rgba(255, 255, 255, 0.95);
         }
         .left {
             width: 45%;
-            background: rgba(255, 255, 255, 0.8);
-            backdrop-filter: blur(6px);
+            background: rgba(1, 118, 20, 0.8);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
             display: flex;
             flex-direction: column;
             justify-content: center;
@@ -42,14 +47,14 @@
             margin-bottom: 20px;
         }
         .left h2 {
-            color: #006837;
+            color: #ffffff;
             font-weight: 600;
             text-align: center;
-            font-size: 1.0rem;
+            font-size: 1rem;
         }
         .right {
             width: 55%;
-            background: #ffffffff;
+            background: #ffffff;
             display: flex;
             justify-content: center;
             align-items: center;
@@ -91,6 +96,26 @@
             font-size: 0.9rem;
             color: #444;
         }
+        footer {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            text-align: center;
+            padding: 10px 0;
+            font-size: 0.9rem;
+            color: #333;
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+        }
+        footer a {
+            color: #000000ff;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        footer a:hover {
+            text-decoration: underline;
+        }
         @media (max-width: 768px) {
             .container {
                 flex-direction: column;
@@ -125,5 +150,10 @@
             <p>Belum punya akun? <a href="#">Daftar di sini</a></p>
         </div>
     </div>
+
+    <footer>
+        Bagian Kemahasiswaan UIN Maulana Malik Ibrahim Malang —
+        Website resmi: <a href="https://kemahasiswaan.uin-malang.ac.id" target="_blank">kemahasiswaan.uin-malang.ac.id</a>
+    </footer>
 </body>
 </html>
